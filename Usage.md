@@ -61,3 +61,40 @@ Reloads the chan_dongle configuration gracefully
 Reloads the chan_dongle configuration now
 * dongle reload when convenient
 Reloads the chan_dongle configuration when convenient. BUG: complete removed devices from dongle.conf not removed from module after reload. Use disable=yes as workaround.
+
+# Dialplan applications
+
+The following applications are provided by chan_dongle:
+
+* DongleStatus(<Resource>, <Variable>)
+* DongleSendSMS(<Device>, <Destination> [,Message [, Validity [, Report]]])
+
+# Dialplan function
+
+The following functions are provided by chan_dongle:
+
+`CHANNEL(callstate)`
+
+when reading may has values
+
+* active
+* held
+* dialing
+* alerting
+* incoming
+* waiting
+* initialize
+* released
+* unknown
+
+for example, you can separate incoming calls from waiting:
+
+`[dongle-incoming]
+exten => s,1,GotoIf($["${CHANNEL(callstate)}" = "waiting"]?waiting-call)`
+
+Also, you can assign to this functions too, but this useful only when callstate changed from 'held' to 'active' and mean put on held other calls on this device and activate call linked with current asterisk channel. For example
+
+`exten => s,n,Set(CHANNEL(callstate)=active)`
+
+But remember that putting on hold GSM calls, does not cause termination or freeze dialplan execution for linked asterisk channels.
+
