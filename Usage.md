@@ -235,3 +235,12 @@ Chan_dongle generates the following manager events:
 * DongleNewSMS
 * DongleNewSMSBase64
 * DonglePortFail
+
+# Console AT commands
+
+You can send AT commands to any modem using
+
+`CLI>dongle cmd <device> <AT_command>`
+
+Some useful AT commands:
+
