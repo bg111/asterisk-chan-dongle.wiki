@@ -89,12 +89,16 @@ when reading may has values
 
 for example, you can separate incoming calls from waiting:
 
-`[dongle-incoming]
-exten => s,1,GotoIf($["${CHANNEL(callstate)}" = "waiting"]?waiting-call)`
+`
+[dongle-incoming]
+exten => s,1,GotoIf($["${CHANNEL(callstate)}" = "waiting"]?waiting-call)
+`
 
 Also, you can assign to this functions too, but this useful only when callstate changed from 'held' to 'active' and mean put on held other calls on this device and activate call linked with current asterisk channel. For example
 
-`exten => s,n,Set(CHANNEL(callstate)=active)`
+`
+exten => s,n,Set(CHANNEL(callstate)=active)
+`
 
 But remember that putting on hold GSM calls, does not cause termination or freeze dialplan execution for linked asterisk channels.
 
