@@ -91,8 +91,6 @@ for example, you can separate incoming calls from waiting:
 
 `
 [dongle-incoming]
-`
-`
 exten => s,1,GotoIf($["${CHANNEL(callstate)}" = "waiting"]?waiting-call)
 `
 
@@ -104,3 +102,136 @@ exten => s,n,Set(CHANNEL(callstate)=active)
 
 But remember that putting on hold GSM calls, does not cause termination or freeze dialplan execution for linked asterisk channels.
 
+# Channel variables
+
+For each asterisk's channel created by chan_dongle (both incoming and outgoing legs) next channel variables are set
+
+* DONGLENAME
+name of device name
+
+* DONGLEPROVIDER
+same as 'Provider Name' column of 'dongle show devices' CLI command
+
+* DONGLEIMEI
+same as 'IMEI' column of 'dongle show devices' CLI command
+
+* DONGLEIMSI
+same as 'IMSI' column of 'dongle show devices' CLI command
+
+* DONGLENUMBER
+same as 'Number' column of 'dongle show devices' CLI command
+
+For 'ussd' extension of incoming context next channel variables are set
+
+* USSD_TYPE
+numberic type of USSD Response from 0 till 5
+
+* USSD_TYPE_STR
+textual type of USSD Response one from 'USSD Notify', 'USSD Request', 'USSD Terminated by network', 'Other local client has responded', 'Operation not supported', 'Network time out'
+
+* USSD
+Content of USSD Response
+
+* USSD_BASE64
+Content of USSD Response encoded to Base64, useful when USSD is multiline
+
+For 'sms' extension of incoming context next channel variables are set
+
+* SMS
+Content of SMS
+
+* SMS_BASE64
+Content of SMS encoded to Base64, useful when SMS is multiline
+
+* CMGR
+Raw CMGR response from dongle
+
+* TOA
+Type Of Address of SMS originator see also ${CALLERID(num)}
+
+# Incoming calls
+
+On incoming call, chan_dongle tries to find matching exten in defined context (see dongle.conf). There is 3 different exten to search, in the following order:
+
+* Subscriber Number stored in SIM.
+* Number defined in variable exten in dongle.conf
+* s exten
+To save Subscriber Number, you can write an entry for OWN NUMBERS storage on SIM. For example, in asterisk CLI
+
+`dongle cmd dongle0 AT+CPBS=\"ON\"
+dongle cmd dongle0 AT+CPBW=1,\"+79139131234\",145`
+
+After restarting dongle0, incoming calls will start dialplan from exten
+
+`exten => +79139131234,1,Noop()`
+
+also variable `CALLERID(dnid)` will be set to +79139131234
+
+If subscriber number is unknown, then you can set this in in dongle.conf
+
+`exten = +79139131234`
+
+If subscriber number is unknown and there is no `exten` entry in `dongle.conf`, then `s` exten will be used as starting point in dialpan.
+
+# Receive SMS and USSD
+
+You can handle received SMS and USSD using sms and ussd exten, respectively.
+
+Example for received sms
+
+`[dongle-incoming-sms]
+exten => sms,1,Noop(Incoming SMS from ${CALLERID(num)} ${BASE64_DECODE(${SMS_BASE64})})
+exten => sms,n,System(echo '${STRFTIME(${EPOCH},,%Y-%m-%d %H:%M:%S)} - ${DONGLENAME} - ${CALLERID(num)}: ${BASE64_DECODE(${SMS_BASE64})}' >> /var/log/asterisk/sms.txt)
+exten => sms,n,Hangup()`
+
+Example for received USSD
+
+`[dongle-incoming-ussd]
+exten => ussd,1,Noop(Incoming USSD: ${BASE64_DECODE(${USSD_BASE64})})
+exten => ussd,n,System(echo '${STRFTIME(${EPOCH},,%Y-%m-%d %H:%M:%S)} - ${DONGLENAME}: ${BASE64_DECODE(${USSD_BASE64})}' >> /var/log/asterisk/ussd.txt)
+exten => ussd,n,Hangup()`
+
+Also note, execution of this exten takes place in a “Local” channel.
+
+Always define `sms` and `ussd` extens for context where you handle incoming calls for dongle device! Otherwise, incoming SMS or USSD can execute extensions for voice call with unpredictable results.
+
+`[dongle-incoming]
+include => dongle-incoming-sms
+include => dongle-incoming-ussd`
+
+Also note that h exten is executed for SMS/USSD just before Local channel is destroyed.
+
+# Manager commands
+
+Chan_dongle can provide the following manager commands:
+
+* DongleShowDevices
+* DongleSendUSSD
+* DongleSendSMS
+* DongleSendPDU
+* DongleSetCCWA
+* DongleReset
+* DongleRestart
+* DongleStop
+* DongleStart
+* DongleRemove
+* DongleReload
+
+# Manager Events
+
+Chan_dongle generates the following manager events:
+
+* DongleDeviceEntry
+* DongleShowDevicesComplete
+* DongleUSSDStatus
+* DongleSMSStatus
+* DongleNewCUSD
+* DongleNewUSSD
+* DongleNewUSSDBase64
+* DongleCEND
+* DongleCallStateChange
+* DongleStatus
+* DongleNewCMGR
+* DongleNewSMS
+* DongleNewSMSBase64
+* DonglePortFail
