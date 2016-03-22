@@ -90,7 +90,7 @@ when reading may has values
 for example, you can separate incoming calls from waiting:
 
 `
-[dongle-incoming]\s\s
+[dongle-incoming]    
 exten => s,1,GotoIf($["${CHANNEL(callstate)}" = "waiting"]?waiting-call)
 `
 
