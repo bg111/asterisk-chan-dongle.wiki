@@ -106,47 +106,47 @@ But remember that putting on hold GSM calls, does not cause termination or freez
 
 For each asterisk's channel created by chan_dongle (both incoming and outgoing legs) next channel variables are set
 
-* DONGLENAME
+* `DONGLENAME`
 name of device name
 
-* DONGLEPROVIDER
+* `DONGLEPROVIDER`
 same as 'Provider Name' column of 'dongle show devices' CLI command
 
-* DONGLEIMEI
+* `DONGLEIMEI`
 same as 'IMEI' column of 'dongle show devices' CLI command
 
-* DONGLEIMSI
+* `DONGLEIMSI`
 same as 'IMSI' column of 'dongle show devices' CLI command
 
-* DONGLENUMBER
+* `DONGLENUMBER`
 same as 'Number' column of 'dongle show devices' CLI command
 
 For 'ussd' extension of incoming context next channel variables are set
 
-* USSD_TYPE
+* `USSD_TYPE`
 numberic type of USSD Response from 0 till 5
 
-* USSD_TYPE_STR
+* `USSD_TYPE_STR`
 textual type of USSD Response one from 'USSD Notify', 'USSD Request', 'USSD Terminated by network', 'Other local client has responded', 'Operation not supported', 'Network time out'
 
-* USSD
+* `USSD`
 Content of USSD Response
 
-* USSD_BASE64
+* `USSD_BASE64`
 Content of USSD Response encoded to Base64, useful when USSD is multiline
 
 For 'sms' extension of incoming context next channel variables are set
 
-* SMS
+* `SMS`
 Content of SMS
 
-* SMS_BASE64
+* `SMS_BASE64`
 Content of SMS encoded to Base64, useful when SMS is multiline
 
-* CMGR
+* `CMGR`
 Raw CMGR response from dongle
 
-* TOA
+* `TOA`
 Type Of Address of SMS originator see also ${CALLERID(num)}
 
 # Incoming calls
