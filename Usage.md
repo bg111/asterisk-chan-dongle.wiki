@@ -91,6 +91,8 @@ for example, you can separate incoming calls from waiting:
 
 `
 [dongle-incoming]
+`
+`
 exten => s,1,GotoIf($["${CHANNEL(callstate)}" = "waiting"]?waiting-call)
 `
 
