@@ -23,7 +23,7 @@ E172 |	- |	? |	? |	test required
 E173 |	+ |	+ |	- |	3) 4)
 E175X |	+ |	+ |	+ |	
 E1752C | + |	+ |	+ |	Several interfaces 5)
-E1752 |	+ |	+ |	+ |	(voice features disable, you must use dc-unlocker software for enabling voice)
+E1752 |	- |	+ |	+ |	(voice features disable, you must use dc-unlocker software for enabling voice -> Voice does not work even after dc-unlocking - tested on December 2016)
 E178 |	? |	? |	? |	test required
 E180 |	+ |	+ |	+ |	ok by ramoncio
 E1820 |	- |	+ |	+ |	(voice feature is disabled, currently no firmware with voice capabilities available)
