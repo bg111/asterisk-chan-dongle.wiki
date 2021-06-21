@@ -53,7 +53,7 @@ Normally, USB ports can deliver only 500 mA, so if you have more than one modem 
 
 Also, USB hubs can be a source of problems if you connect more than one 3G modem. 500 mA is not enough current for 2 or more dongles. In this case, external powered USB hub is recommended to avoid strange behavior, but be very careful with this, not any model is ok for this task. Some of them have serious problems with RF interferences from GSM side, making impossible to use chan_dongle.
 
-Please, check [[list of compatible USB hubs]]
+Please, check [[list of compatible USB hubs]]. For more than 2 dongles, it is recommended to use a powered USB hub to supply enough power. You should note that not all hubs are compatible. D-Link [DUB-H7](https://www.dlink.com/en/products/dub-h7-7-port-usb-20-hub) and Orico [MH4U-U3](https://www.orico.cc/usmobile/product/detail/id/3307) only work with [3G mode](http://www.deepthought.ws/mobile/huawei-mobile/huawei-set-modem-mode-3ggprs/). You may need to switch your dongles to 2G mode for better signal RSSI. Using 2G mode in these dongles cause [frequent errors](http://mghadam.blogspot.com/2020/12/raspberrypi-4b-and-gsm-dongles.html) and make it impossible to use the dongles. TP-Link [UH700](https://www.tp-link.com/us/home-networking/usb-hub/uh700/) and [UH720](https://www.tp-link.com/us/home-networking/usb-hub/uh720/) hubs work decently with both 2G and 3G modes which might be because of the [VL812 chip](https://www.tp-link.com/us/home-networking/usb-hub/uh720/#specifications) that is used in them.
 
 ***
 
