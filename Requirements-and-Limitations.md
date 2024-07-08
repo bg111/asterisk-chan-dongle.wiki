@@ -36,6 +36,7 @@ K3565 |	- |	- |	- |	zte model?
 K3715 |	+ |	+ |	+ |	
 K3765 |	+ |	+ |	+ |	Same model as E1762
 UMG1691|+ |	+ |	? |	
+E3372H |+ |     + |     ? |     Need some more tests!
 
 # USB 2.0
 
